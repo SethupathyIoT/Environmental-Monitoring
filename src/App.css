@@ -1,0 +1,161 @@
+.app {
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+.main-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Loading State */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 1.5rem;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 5px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--accent-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-state p {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+/* Error State */
+.error-state {
+  background: rgba(239, 68, 68, 0.1);
+  border: 2px solid var(--accent-red);
+  border-radius: 16px;
+  padding: 2.5rem;
+  text-align: center;
+  margin: 2rem 0;
+  animation: slideIn 0.4s ease-out;
+}
+
+.error-state p {
+  color: var(--accent-red);
+  font-size: 1.125rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.error-hint {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+/* Sensor Grid - Responsive */
+.sensor-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  animation: fadeIn 0.6s ease-out 0.1s both;
+}
+
+/* Mobile: Single column */
+@media (max-width: 767px) {
+  .sensor-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablet: Two columns */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sensor-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop: Four columns */
+@media (min-width: 1024px) {
+  .sensor-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Charts Section */
+.charts-section {
+  display: grid;
+  gap: 1.5rem;
+  animation: fadeIn 0.6s ease-out 0.2s both;
+}
+
+@media (min-width: 1024px) {
+  .charts-section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .main-content {
+    padding: 1.5rem 1rem;
+  }
+}
+
+/* No Data Message */
+.no-data-message {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  margin: 2rem 0;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.no-data-message p {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.no-data-hint {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* Stagger animation for cards */
+.sensor-grid > * {
+  animation: fadeIn 0.5s ease-out backwards;
+}
+
+.sensor-grid > *:nth-child(1) { animation-delay: 0.1s; }
+.sensor-grid > *:nth-child(2) { animation-delay: 0.2s; }
+.sensor-grid > *:nth-child(3) { animation-delay: 0.3s; }
+.sensor-grid > *:nth-child(4) { animation-delay: 0.4s; }
+
+/* Charts stagger animation */
+.charts-section > * {
+  animation: fadeIn 0.5s ease-out backwards;
+}
+
+.charts-section > *:nth-child(1) { animation-delay: 0.2s; }
+.charts-section > *:nth-child(2) { animation-delay: 0.3s; }
+.charts-section > *:nth-child(3) { animation-delay: 0.4s; }
+.charts-section > *:nth-child(4) { animation-delay: 0.5s; }
